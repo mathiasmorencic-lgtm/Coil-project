@@ -1,190 +1,317 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clean Water Defenders – Coil</title>
+<meta name="description" content="Student COIL SDG interactive gallery about clean water and sanitation">
+<title>Our SDG Story | COIL 2026</title>
 <style>
-:root{--bg:#E4F3F5;--ink:#10303A;--sky:#CFEFF3;--river:#8FD3E0;--ground:#C9B48A;--panel:#FFFFFF;--accent:#0E8FA6;--warn:#D1495B}
-@media (prefers-color-scheme:dark){:root{--bg:#0A1C22;--ink:#E4F3F5;--sky:#12303A;--river:#17586A;--ground:#4A4030;--panel:#12262D}}
+:root{--bg:#F2FAFB;--ink:#0F2F38;--muted:#4A6A73;--card:#FFFFFF;--line:#CFE5E9;--accent:#0E8FA6;--accent2:#0A6B7D;--sun:#FFB703;--hero1:#0A6B7D;--hero2:#0E8FA6}
+@media (prefers-color-scheme:dark){:root{--bg:#0A1C22;--ink:#E4F3F5;--muted:#9CC0C8;--card:#12262D;--line:#1F3E48;--accent:#37B7CE;--accent2:#5CCBE0;--hero1:#0A3F4B;--hero2:#0A6B7D}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;-webkit-user-select:none;user-select:none}
-h1{margin:0;font-size:clamp(1.5rem,5vw,2.1rem)}
-.hud{display:flex;justify-content:space-between;align-items:center;width:min(94vw,420px);font-size:1.05rem}
-.hud b{font-size:1.35rem;color:var(--accent)}
-.wrap{position:relative;width:min(94vw,420px);aspect-ratio:7/9}
-canvas{width:100%;height:100%;display:block;border-radius:16px;box-shadow:0 0 0 3px var(--ink);touch-action:none;cursor:crosshair}
-.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:22px;border-radius:16px;background:color-mix(in srgb,var(--panel) 93%,transparent)}
-.overlay[hidden]{display:none}
-.overlay h2{margin:0;font-size:1.5rem}
-.overlay p{margin:0;line-height:1.45;max-width:32ch}
-.legend{display:flex;flex-direction:column;gap:4px;font-size:.95rem;text-align:left}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:10px 28px;font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer}
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(94vw,420px)}
-.tools button{background:var(--panel);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:8px 4px;font:inherit;font-size:1rem;cursor:pointer;line-height:1.25}
-.tools button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
-.tools span{display:block;font-size:1.5rem}
-:focus-visible{outline:3px solid #FFB703;outline-offset:2px}
-.hint{margin:0;font-size:.85rem;opacity:.8;text-align:center}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.6}
+a{color:var(--accent2)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px;z-index:99}
+.nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 5vw;background:var(--card);border-bottom:2px solid var(--line)}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.15rem}
+.brand span{color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{text-decoration:none;color:var(--ink);font-weight:600}
+nav a:hover{color:var(--accent)}
+nav a.play{background:var(--sun);color:#10303A;padding:2px 12px;border-radius:99px}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:64px 5vw 56px}
+.hero-inner{max-width:860px}
+.chip{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 14px;font-weight:700;margin:0 0 14px}
+.hero h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;margin:0 0 14px}
+.hero p.lead{font-size:1.15rem;max-width:56ch;margin:0 0 22px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn-light{background:#fff;color:#0A4C5A}
+.btn-sun{background:var(--sun);color:#10303A}
+.btn-dark{background:var(--accent2);color:#fff}
+.btn-out{background:transparent;color:inherit;border:2px solid currentColor}
+.playline{margin-top:22px;padding:12px 16px;border-radius:14px;background:rgba(0,0,0,.22);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;max-width:720px}
+.section{padding:56px 5vw;max-width:1100px;margin:0 auto}
+.section h2{font-size:clamp(1.7rem,4.5vw,2.5rem);margin:0 0 6px}
+.section h2 em{font-style:normal;color:var(--accent)}
+.kicker{font-weight:700;color:var(--accent2)}
+.sub{color:var(--muted);max-width:62ch;margin:0 0 24px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.fact{background:var(--accent2);color:#fff;border-radius:18px;padding:22px}
+.fact .big{font-size:2.4rem}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filter{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 16px;font:inherit;cursor:pointer}
+.filter[aria-pressed=true]{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.photo{border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.photo .pic{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,var(--line),var(--card))}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .cap{padding:8px 12px;font-size:.92rem}
+.hint{font-size:.88rem;color:var(--muted)}
+.quiz-meta{display:flex;justify-content:space-between;font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:8px 0 14px}
+.bar div{height:100%;width:0;background:var(--accent);border-radius:9px;transition:width .3s}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 14px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{background:#D5F2E3;border-color:#2E9E6B;color:#0B3B26}
+.opt.bad{background:#FADADD;border-color:#D1495B;color:#5A1520}
+.gamecard{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border:0}
+.gamecard .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#gameframe{display:none;margin-top:16px}
+#gameframe iframe{width:100%;height:720px;border:3px solid #fff;border-radius:16px;background:#fff}
+.tips{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:18px}
+.tips b{font-size:1.6rem;color:var(--accent)}
+.timeline{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.timeline b{font-size:1.6rem;color:var(--accent)}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;margin-bottom:8px}
+.video-slot{margin-top:12px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted)}
+.closing{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;text-align:center;padding:64px 5vw}
+.closing h2{font-size:clamp(1.8rem,5vw,3rem);margin:0 0 8px}
+footer{padding:22px 5vw;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:2px solid var(--line);color:var(--muted)}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:50;padding:20px;color:#fff;text-align:center}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:92vw;max-height:72vh;border-radius:12px}
+.lightbox .big{font-size:7rem}
+.lightbox button{position:absolute;top:14px;right:18px;font-size:2rem;background:none;border:0;color:#fff;cursor:pointer}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar div{transition:none}}
 </style>
 </head>
 <body>
-<h1>Clean Water Defenders</h1>
-<div class="hud">
-  <div>Score <b id="sc">0</b></div>
-  <div>Wave <b id="wv">1</b></div>
-  <div id="hp" aria-label="Village taps">🚰🚰🚰🚰🚰</div>
-</div>
-<div class="wrap">
-  <canvas id="c" width="420" height="540" aria-label="Game board"></canvas>
-  <div class="overlay" id="ov">
-    <h2 id="ovT">Protect the village water</h2>
-    <p id="ovP">Dirty water is flowing toward the village taps. Pick the right treatment, then tap each contaminant before it arrives.</p>
-    <div class="legend" id="lg">
-      <div>🥫 Rubbish → <b>Net</b> (key 1)</div>
-      <div>🦠 Germs → <b>Chlorine</b> (key 2)</div>
-      <div>🧪 Chemicals → <b>Filter</b> (key 3)</div>
-      <div>💧 Clean water → leave it alone!</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="#home">COIL<span> / SDG LAB</span></a>
+  <nav aria-label="Main navigation">
+    <a href="#problem">The Problem</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#solutions">Take Action</a>
+    <a class="play" href="water.html" target="_blank" rel="noopener">🎮 Play our game</a>
+    <a href="#journey">Our Journey</a>
+    <a href="#team">Our Team</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <p class="chip">SDG 6 · Clean Water and Sanitation</p>
+    <h1>Clean water<br>for everyone.</h1>
+    <p class="lead">Safe drinking water and clean toilets protect health. Explore our story, photos and ideas, then defend a village's water in our game.</p>
+    <a class="btn btn-light" href="#gallery">Explore the gallery</a>
+    <a class="btn btn-out" href="#solutions">Try our quiz</a>
+    <div class="playline">
+      <span>🎮 <strong>Our game:</strong> Clean Water Defenders</span>
+      <a class="btn btn-sun" href="water.html" target="_blank" rel="noopener">Open the game in a new tab ↗</a>
+      <a class="btn btn-out" href="#play">Play it on this page</a>
     </div>
-    <button class="btn" id="go">Play</button>
   </div>
+</section>
+
+<section class="section" id="problem">
+  <span class="kicker">01 / UNDERSTAND</span>
+  <h2>The problem <em>we see.</em></h2>
+  <p class="sub">Replace this with your own researched challenge and add a reliable source for facts.</p>
+  <div class="two">
+    <article class="card">
+      <h3>Unsafe water spreads disease.</h3>
+      <p>When drinking water is polluted by rubbish, chemicals or germs, people can get sick. Without clean toilets and handwashing, germs spread even faster, especially among children.</p>
+      <p class="hint">✎ REPLACE: write 3–5 sentences about the problem you researched.</p>
+      <a href="https://sdgs.un.org/goals/goal6" target="_blank" rel="noopener noreferrer">Learn more about SDG 6 ↗</a>
+    </article>
+    <aside class="fact">
+      <div class="big">💧</div>
+      <h3>Protect the source.</h3>
+      <p>Keep rubbish, waste and chemicals away from rivers, wells and taps.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <span class="kicker">02 / DOCUMENT</span>
+  <h2>Through <em>our lens.</em></h2>
+  <p class="sub">Replace the sample tiles with your own photographs. Click a tile to open it.</p>
+  <div class="filters" role="group" aria-label="Filter photographs" id="filters">
+    <button class="filter" data-f="all" aria-pressed="true">All photos</button>
+    <button class="filter" data-f="challenge" aria-pressed="false">The challenge</button>
+    <button class="filter" data-f="solutions" aria-pressed="false">Solutions</button>
+    <button class="filter" data-f="behind" aria-pressed="false">Behind the scenes</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="hint">✎ REPLACE: in the <code>PHOTOS</code> list near the bottom of this file, set <code>src</code> to your image path, e.g. <code>"assets/images/tap1.jpg"</code>.</p>
+</section>
+
+<section class="section" id="solutions">
+  <span class="kicker">03 / ACT</span>
+  <h2>Ideas into <em>action.</em></h2>
+  <p class="sub">Test what you know, then play our game.</p>
+  <div class="two">
+    <article class="card" id="quiz">
+      <h3>What would you do?</h3>
+      <div class="quiz-meta"><span id="qp">Question 1 of 3</span><span id="qs">Score: 0</span></div>
+      <div class="bar"><div id="qb"></div></div>
+      <h4 id="qq"></h4>
+      <div id="qo"></div>
+      <p id="qf" aria-live="polite"></p>
+      <button class="btn btn-dark" id="qn" hidden>Next question →</button>
+      <div id="qr" hidden><h4 id="qt"></h4><button class="btn btn-dark" id="qa">Try again ↻</button></div>
+    </article>
+
+    <article class="card gamecard" id="play">
+      <h3>🎮 Clean Water Defenders</h3>
+      <p>Dirty water is flowing toward the village taps. Choose the right treatment (net, chlorine or filter) and clear each contaminant before it arrives.</p>
+      <div class="row">
+        <a class="btn btn-sun" href="water.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+        <button class="btn btn-out" id="playhere" type="button" aria-expanded="false">Play on this page</button>
+      </div>
+    </article>
+  </div>
+  <div id="gameframe"></div>
+
+  <div class="tips">
+    <div class="card"><b>01</b><h4>Wash</h4><p>Wash hands with soap after using the toilet and before eating.</p></div>
+    <div class="card"><b>02</b><h4>Protect</h4><p>Keep toilets away from wells and rivers, and never throw rubbish into water.</p></div>
+    <div class="card"><b>03</b><h4>Store</h4><p>Keep drinking water in a clean, covered container.</p></div>
+  </div>
+  <p class="hint">✎ REPLACE: these tips with your own solutions.</p>
+</section>
+
+<section class="section" id="journey">
+  <span class="kicker">04 / CREATE</span>
+  <h2>Our <em>journey.</em></h2>
+  <p class="sub">Show how you researched the problem, took photos, built the site and tested your game.</p>
+  <div class="timeline">
+    <div class="card"><b>01</b><h3>Research</h3><p>We chose SDG 6 and explored the challenge.</p></div>
+    <div class="card"><b>02</b><h3>Capture</h3><p>We took original photos and edited them.</p></div>
+    <div class="card"><b>03</b><h3>Build</h3><p>We made our website, quiz and game.</p></div>
+    <div class="card"><b>04</b><h3>Share</h3><p>We tested everything and published on GitHub Pages.</p></div>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <span class="kicker">05 / CONNECT</span>
+  <h2>Meet the <em>creators.</em></h2>
+  <p class="sub">Introduce both students and explain who did what.</p>
+  <div class="two">
+    <article class="card"><div class="avatar">A</div><h3>Your Name</h3><p>Photography, SDG introduction and homepage design.</p><div class="video-slot">▶ Introduction video A</div></article>
+    <article class="card"><div class="avatar">B</div><h3>Your Partner's Name</h3><p>Problem research, quiz and photo editing.</p><div class="video-slot">▶ Introduction video B</div></article>
+  </div>
+</section>
+
+<section class="closing">
+  <h2>Every drop counts.</h2>
+  <p>What will you do today to protect clean water?</p>
+  <a class="btn btn-light" href="#home">Back to the top ↑</a>
+</section>
+</main>
+
+<footer>
+  <div><strong>COIL / SDG LAB</strong> · Student-created interactive gallery · 2026</div>
+  <div>Made by Student A &amp; Student B · <a href="https://sdgs.un.org/goals" target="_blank" rel="noopener noreferrer">UN Sustainable Development Goals ↗</a></div>
+</footer>
+
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button id="lbx" aria-label="Close photo viewer">×</button>
+  <div id="lbm"></div>
+  <p id="lbc"></p>
 </div>
-<div class="tools" id="tools">
-  <button data-t="0" aria-pressed="true"><span>🥫</span>1 Net</button>
-  <button data-t="1" aria-pressed="false"><span>🦠</span>2 Chlorine</button>
-  <button data-t="2" aria-pressed="false"><span>🧪</span>3 Filter</button>
-</div>
-<p class="hint">Clean water and sanitation is one of the UN Sustainable Development Goals (Goal 6).</p>
 
 <script>
 (function(){
 "use strict";
-var W=420,H=540,GY=470,cv=document.getElementById("c"),g=cv.getContext("2d");
 var $=function(i){return document.getElementById(i)};
-var KINDS=["🥫","🦠","🧪"];
-var TIPS=[
- "Washing hands with soap after using the toilet and before eating helps stop germs from spreading.",
- "Toilets and latrines should be built away from wells, rivers and other drinking water sources.",
- "Keep drinking water in a clean, covered container so dirt and germs cannot get in.",
- "Bringing water to a rolling boil is a reliable way to make it safer to drink when other treatment is not available.",
- "Never throw rubbish into rivers or drains. It blocks water flow and carries germs and chemicals downstream.",
- "Everyone needs safe water and a clean toilet. Communities that work together keep water sources protected."
+
+/* ---- GALLERY: set src to your own photo path to replace a sample tile ---- */
+var PHOTOS=[
+ {cat:"challenge",emoji:"🚯",title:"Rubbish near a river",src:""},
+ {cat:"challenge",emoji:"🚱",title:"Unsafe water source",src:""},
+ {cat:"challenge",emoji:"🪣",title:"Carrying water far from home",src:""},
+ {cat:"solutions",emoji:"🚰",title:"A working public tap",src:""},
+ {cat:"solutions",emoji:"🧼",title:"Handwashing station",src:""},
+ {cat:"solutions",emoji:"🚽",title:"A clean, protected toilet",src:""},
+ {cat:"behind",emoji:"📸",title:"Taking photos",src:""},
+ {cat:"behind",emoji:"💻",title:"Building the website",src:""},
+ {cat:"behind",emoji:"🎮",title:"Testing our game",src:""}
 ];
-var s,last=0,raf=0,tool=0,tipI=0,best=0;
-try{best=+localStorage.getItem("water-best")||0}catch(e){}
+var grid=$("grid"),lb=$("lb");
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function media(p,cls){return p.src?'<img src="'+esc(p.src)+'" alt="'+esc(p.title)+'">':'<span class="'+(cls||"")+'" aria-hidden="true">'+p.emoji+'</span>'}
+function render(f){
+  grid.innerHTML="";
+  PHOTOS.forEach(function(p,i){
+    if(f!=="all"&&p.cat!==f)return;
+    var b=document.createElement("button");
+    b.className="photo";b.type="button";b.dataset.i=i;
+    b.innerHTML='<div class="pic">'+media(p)+'</div><div class="cap">'+esc(p.title)+'</div>';
+    grid.appendChild(b);
+  });
+}
+grid.addEventListener("click",function(e){
+  var b=e.target.closest(".photo");if(!b)return;
+  var p=PHOTOS[+b.dataset.i];
+  $("lbm").innerHTML=media(p,"big");$("lbc").textContent=p.title;lb.hidden=false;$("lbx").focus();
+});
+function closeLb(){lb.hidden=true}
+$("lbx").addEventListener("click",closeLb);
+lb.addEventListener("click",function(e){if(e.target===lb)closeLb()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLb()});
+$("filters").addEventListener("click",function(e){
+  var b=e.target.closest(".filter");if(!b)return;
+  Array.prototype.forEach.call(document.querySelectorAll(".filter"),function(x){x.setAttribute("aria-pressed",x===b)});
+  render(b.dataset.f);
+});
+render("all");
 
-function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
-function reset(){
-  s={items:[],fx:[],score:0,wave:1,hp:5,clean:0,spawn:0,run:false,paused:false,t:0};
-  hud();
+/* ---- QUIZ: edit questions here ---- */
+var Q=[
+ {q:"What is the best way to keep drinking water safe at home?",o:["In a clean, covered container","In an open bucket","In any old bottle, uncovered"],a:0,f:"A clean, covered container keeps dirt and germs out."},
+ {q:"When should you wash your hands with soap?",o:["Only when they look dirty","After using the toilet and before eating","Only once a day"],a:1,f:"Soap and water after the toilet and before eating help stop germs spreading."},
+ {q:"Where should a toilet or latrine be built?",o:["Right next to the well","Beside the river bank","Away from wells and water sources"],a:2,f:"Keeping toilets away from water sources protects the water from contamination."}
+];
+var qi=0,qs=0;
+function showQ(){
+  var c=Q[qi];
+  $("qp").textContent="Question "+(qi+1)+" of "+Q.length;
+  $("qs").textContent="Score: "+qs;
+  $("qb").style.width=(qi/Q.length*100)+"%";
+  $("qq").textContent=c.q;$("qf").textContent="";$("qn").hidden=true;$("qr").hidden=true;
+  $("qo").innerHTML="";
+  c.o.forEach(function(t,i){
+    var b=document.createElement("button");b.className="opt";b.type="button";b.textContent=t;
+    b.addEventListener("click",function(){answer(i)});
+    $("qo").appendChild(b);
+  });
 }
-function hud(){
-  $("sc").textContent=s.score;$("wv").textContent=s.wave;
-  $("hp").textContent=s.hp>0?"🚰".repeat(s.hp):"🏜️";
-}
-function pick(i){
-  tool=i;
-  Array.prototype.forEach.call($("tools").children,function(b,k){b.setAttribute("aria-pressed",k===i)});
-}
-function spawn(){
-  var r=Math.random(),kind=r<0.3?3:Math.floor(Math.random()*3);
-  s.items.push({x:30+Math.random()*(W-60),y:-20,k:kind,ph:Math.random()*6,v:55+s.wave*9+Math.random()*20,shake:0});
-}
-function fx(x,y,txt,col){s.fx.push({x:x,y:y,txt:txt,col:col,t:0})}
-function frame(ts){
-  if(!s.run)return;
-  var dt=Math.min(0.05,(ts-last)/1000||0);last=ts;
-  if(!s.paused){
-    s.t+=dt;s.spawn-=dt;
-    if(s.spawn<=0){spawn();s.spawn=Math.max(0.45,1.15-s.wave*0.07)}
-    for(var i=s.items.length-1;i>=0;i--){
-      var it=s.items[i];
-      it.y+=it.v*dt;it.ph+=dt*2;if(it.shake>0)it.shake-=dt;
-      if(it.y>GY){
-        s.items.splice(i,1);
-        if(it.k===3){s.score++;fx(it.x,GY-8,"+1","#0E8FA6")}
-        else{s.hp--;fx(it.x,GY-8,"💔","#D1495B");hud();if(s.hp<=0){over();return}}
-        hud();
-      }
-    }
-    for(var j=s.fx.length-1;j>=0;j--){s.fx[j].t+=dt;if(s.fx[j].t>0.8)s.fx.splice(j,1)}
+function answer(i){
+  var c=Q[qi],bs=$("qo").children;
+  Array.prototype.forEach.call(bs,function(b,k){b.disabled=true;if(k===c.a)b.classList.add("ok");else if(k===i)b.classList.add("bad")});
+  if(i===c.a)qs++;
+  $("qs").textContent="Score: "+qs;
+  $("qf").textContent=(i===c.a?"Correct! ":"Not quite. ")+c.f;
+  if(qi<Q.length-1)$("qn").hidden=false;
+  else{
+    $("qb").style.width="100%";
+    $("qt").textContent="You scored "+qs+" out of "+Q.length+".";$("qr").hidden=false;
   }
-  draw();
-  raf=requestAnimationFrame(frame);
 }
-function tap(px,py){
-  if(!s||!s.run||s.paused)return;
-  var r=cv.getBoundingClientRect(),x=(px-r.left)*W/r.width,y=(py-r.top)*H/r.height;
-  var best=-1,bd=1e9,i;
-  for(i=0;i<s.items.length;i++){
-    var it=s.items[i],dx=it.x+Math.sin(it.ph)*8-x,dy=it.y-y,d=dx*dx+dy*dy;
-    if(d<34*34&&d<bd){bd=d;best=i}
-  }
-  if(best<0)return;
-  var t=s.items[best];
-  if(t.k===3){s.score=Math.max(0,s.score-5);fx(t.x,t.y,"−5","#D1495B");s.items.splice(best,1);hud();return}
-  if(t.k===tool){
-    s.items.splice(best,1);s.score+=10;s.clean++;fx(t.x,t.y,"+10 ✨","#0E8FA6");hud();
-    if(s.clean%8===0)nextWave();
+$("qn").addEventListener("click",function(){qi++;showQ()});
+$("qa").addEventListener("click",function(){qi=0;qs=0;showQ()});
+showQ();
+
+/* ---- GAME: play on this page ---- */
+var gf=$("gameframe"),ph=$("playhere"),on=false;
+function toggleGame(){
+  on=!on;
+  if(on){
+    gf.innerHTML='<iframe src="water.html" title="Clean Water Defenders game"></iframe>';
+    gf.style.display="block";ph.textContent="Close the game";gf.scrollIntoView({behavior:"smooth",block:"start"});
   }else{
-    t.shake=0.35;fx(t.x,t.y,"✗","#D1495B");
+    gf.innerHTML="";gf.style.display="none";ph.textContent="Play on this page";
   }
+  ph.setAttribute("aria-expanded",on);
 }
-function nextWave(){
-  s.wave++;s.paused=true;hud();
-  $("ovT").textContent="Wave "+(s.wave-1)+" cleared!";
-  $("ovP").textContent="Did you know? "+TIPS[tipI%TIPS.length];tipI++;
-  $("lg").hidden=true;$("go").textContent="Next wave";$("ov").hidden=false;
-}
-function over(){
-  s.run=false;cancelAnimationFrame(raf);
-  if(s.score>best){best=s.score;try{localStorage.setItem("water-best",best)}catch(e){}}
-  $("ovT").textContent="The taps ran dry";
-  $("ovP").textContent="Score "+s.score+" · Best "+best+". Remember: "+TIPS[tipI%TIPS.length];tipI++;
-  $("lg").hidden=true;$("go").textContent="Play again";$("ov").hidden=false;
-}
-function start(){
-  if(s&&s.run&&s.paused){s.paused=false;$("ov").hidden=true;last=performance.now();return}
-  reset();s.run=true;s.spawn=0.5;$("ov").hidden=true;last=performance.now();
-  cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
-}
-function draw(){
-  var i;
-  var sky=g.createLinearGradient(0,0,0,GY);sky.addColorStop(0,css("--sky"));sky.addColorStop(1,css("--river"));
-  g.fillStyle=sky;g.fillRect(0,0,W,GY);
-  g.strokeStyle="rgba(255,255,255,.35)";g.lineWidth=2;
-  for(i=0;i<7;i++){
-    g.beginPath();
-    for(var x=0;x<=W;x+=14){var y=((i*90+s.t*40)%GY);g.lineTo(x,y+Math.sin(x/28+i)*5)}
-    g.stroke();
-  }
-  g.fillStyle=css("--ground");g.fillRect(0,GY,W,H-GY);
-  g.textAlign="center";g.textBaseline="middle";g.font="30px serif";
-  var icons=["🏠","🚰","🏠","🚰","🏠","🚰","🏠"];
-  for(i=0;i<7;i++)g.fillText(icons[i],30+i*60,GY+36);
-  g.font="34px serif";
-  for(i=0;i<s.items.length;i++){
-    var it=s.items[i],sx=it.x+Math.sin(it.ph)*8+(it.shake>0?Math.sin(it.shake*90)*5:0);
-    g.fillText(it.k===3?"💧":KINDS[it.k],sx,it.y);
-  }
-  g.font="bold 18px 'Trebuchet MS',sans-serif";
-  for(i=0;i<s.fx.length;i++){
-    var f=s.fx[i];g.globalAlpha=1-f.t/0.8;g.fillStyle=f.col;g.fillText(f.txt,f.x,f.y-f.t*40);
-  }
-  g.globalAlpha=1;
-}
-
-cv.addEventListener("pointerdown",function(e){e.preventDefault();tap(e.clientX,e.clientY)});
-$("tools").addEventListener("click",function(e){var b=e.target.closest("button");if(b)pick(+b.dataset.t)});
-$("go").addEventListener("click",start);
-document.addEventListener("keydown",function(e){
-  if(e.key==="1"||e.key==="2"||e.key==="3")pick(+e.key-1);
-  else if((e.key===" "||e.key==="Enter")&&!$("ov").hidden&&e.target.tagName!=="BUTTON"){e.preventDefault();start()}
-});
-document.addEventListener("visibilitychange",function(){
-  if(document.hidden&&s&&s.run&&!s.paused){s.paused=true;$("ovT").textContent="Paused";$("ovP").textContent="Press Play to continue.";$("lg").hidden=true;$("go").textContent="Play";$("ov").hidden=false}
-});
-reset();draw();
+ph.addEventListener("click",toggleGame);
+document.querySelector('.playline a[href="#play"]').addEventListener("click",function(){if(!on)setTimeout(toggleGame,300)});
 })();
 </script>
 </body>
