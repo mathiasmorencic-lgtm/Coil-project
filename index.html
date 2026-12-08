@@ -51,7 +51,7 @@ nav a.play{background:var(--sun);color:#10303A;padding:2px 12px;border-radius:99
 .photo .cap{padding:8px 12px;font-size:.92rem}
 .hint{font-size:.88rem;color:var(--muted)}
 .quiz-meta{display:flex;justify-content:space-between;font-weight:700}
-.bar{height:8px;background:var(--line);border-radius:9px;margin:8px 0 14px}
+.bar{height:8px;background:var(--line);border-radius:99px;margin:8px 0 14px}
 .bar div{height:100%;width:0;background:var(--accent);border-radius:9px;transition:width .3s}
 .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 14px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;cursor:pointer}
 .opt:hover:not(:disabled){border-color:var(--accent)}
@@ -60,7 +60,8 @@ nav a.play{background:var(--sun);color:#10303A;padding:2px 12px;border-radius:99
 .tips{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:18px}
 .tips b,.timeline b{font-size:1.6rem;color:var(--accent)}
 .timeline{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.avatar{width:56px;height:56px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;margin-bottom:8px}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;margin-bottom:8px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .video-slot{margin-top:12px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted)}
 .closing{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;text-align:center;padding:64px 5vw}
 .closing h2{font-size:clamp(1.8rem,5vw,3rem);margin:0 0 8px}
@@ -221,8 +222,20 @@ footer{padding:22px 5vw;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content
   <h2>Meet the <em>creators.</em></h2>
   <p class="sub">Introduce both students and explain who did what.</p>
   <div class="two">
-    <article class="card"><div class="avatar">A</div><h3>Gasper Markic</h3><p>Coding, page configuration, game</p><div class="video-slot">▶ Introduction video A</div></article>
-    <article class="card"><div class="avatar">B</div><h3>Mathias Morencic</h3><p>Photos, ideas, quiz</p><div class="video-slot">▶ Introduction video B</div></article>
+    <article class="card">
+      <div class="avatar">
+        <img src="gasper.jpg" alt="Gasper Markic">
+      </div>
+      <h3>Gasper Markic</h3>
+      <p>Coding, page configuration, game</p>
+      <div class="video-slot">▶ Introduction video A</div>
+    </article>
+    <article class="card">
+      <div class="avatar">B</div>
+      <h3>Mathias Morencic</h3>
+      <p>Photos, ideas, quiz</p>
+      <div class="video-slot">▶ Introduction video B</div>
+    </article>
   </div>
 </section>
 
