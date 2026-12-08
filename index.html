@@ -125,7 +125,7 @@ footer{padding:22px 5vw;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content
     <article class="card">
       <h3>Unsafe water spreads disease.</h3>
       <p>When drinking water is polluted by rubbish, chemicals or germs, people can get sick. Without clean toilets and handwashing, germs spread even faster, especially among children.</p>
-      <p class="hint"></p>
+      <p class="hint">✎ REPLACE: write 3–5 sentences about the problem you researched.</p>
       <a href="https://sdgs.un.org/goals/goal6" target="_blank" rel="noopener noreferrer">Learn more about SDG 6 ↗</a>
     </article>
     <aside class="fact">
@@ -139,7 +139,7 @@ footer{padding:22px 5vw;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content
 <section class="section" id="gallery">
   <span class="kicker">02 / DOCUMENT</span>
   <h2>Through <em>our lens.</em></h2>
-  <p class="sub">Replace the sample tiles with your own photographs. Click a tile to open it.</p>
+  <p class="sub">Click a tile to open it.</p>
   <div class="filters" role="group" aria-label="Filter photographs" id="filters">
     <button class="filter" data-f="all" aria-pressed="true">All photos</button>
     <button class="filter" data-f="challenge" aria-pressed="false">The challenge</button>
@@ -147,7 +147,6 @@ footer{padding:22px 5vw;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content
     <button class="filter" data-f="behind" aria-pressed="false">Behind the scenes</button>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="hint">✎ REPLACE: in the <code>PHOTOS</code> list near the bottom of this file, set <code>src</code> to your image path, e.g. <code>"assets/images/tap1.jpg"</code>.</p>
 </section>
 
 <section class="section" id="solutions">
@@ -253,15 +252,15 @@ function css(v){return getComputedStyle(document.documentElement).getPropertyVal
 
 /* ================= GALLERY: set src to your own photo path ================= */
 var PHOTOS=[
- {cat:"challenge",emoji:"🚯",title:"Rubbish near a river",src:""},
- {cat:"challenge",emoji:"🚱",title:"Unsafe water source",src:""},
- {cat:"challenge",emoji:"🪣",title:"Carrying water far from home",src:""},
- {cat:"solutions",emoji:"🚰",title:"A working public tap",src:""},
- {cat:"solutions",emoji:"🧼",title:"Handwashing station",src:""},
- {cat:"solutions",emoji:"🚽",title:"A clean, protected toilet",src:""},
- {cat:"behind",emoji:"📸",title:"Taking photos",src:""},
- {cat:"behind",emoji:"💻",title:"Building the website",src:""},
- {cat:"behind",emoji:"🎮",title:"Testing our game",src:""}
+ {cat:"challenge",emoji:"🚯",title:"Rubbish near a river",src:"Voda/tap1.jpg"},
+ {cat:"challenge",emoji:"🚱",title:"Unsafe water source",src:"Voda/ne_cist_vir_vode.jpg"},
+ {cat:"challenge",emoji:"🪣",title:"Carrying water far from home",src:"Voda/prenasanje_vode_dalec_od_doma.jpg"},
+ {cat:"solutions",emoji:"🚰",title:"A working public tap",src:"Voda/javna_pipa.jpg"},
+ {cat:"solutions",emoji:"🧼",title:"Handwashing station",src:"Voda/umivalnik.jpg"},
+ {cat:"solutions",emoji:"🚽",title:"A clean, protected toilet",src:"Voda/cisto_javno_stranisce.jpg"},
+ {cat:"behind",emoji:"📸",title:"Taking photos",src:"Voda/fotografiranje.jpg"},
+ {cat:"behind",emoji:"💻",title:"Building the website",src:"Voda/izdelava_spletne_strani.jpg"},
+ {cat:"behind",emoji:"🎮",title:"Testing our game",src:"Voda/testiranje_nase_igre.jpg"}
 ];
 var grid=$("grid"),lb=$("lb");
 function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
