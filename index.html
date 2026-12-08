@@ -250,21 +250,46 @@ footer{padding:22px 5vw;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content
 var $=function(i){return document.getElementById(i)};
 function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
 
-/* ================= GALLERY: set src to your own photo path ================= */
+/* ================= GALLERY ================= */
 var PHOTOS=[
- {cat:"challenge",emoji:"🚯",title:"Rubbish near a river",src:"Voda/tap1.jpg"},
- {cat:"challenge",emoji:"🚱",title:"Unsafe water source",src:"Voda/ne_cist_vir_vode.jpg"},
- {cat:"challenge",emoji:"🪣",title:"Carrying water far from home",src:"Voda/prenasanje_vode_dalec_od_doma.jpg"},
- {cat:"solutions",emoji:"🚰",title:"A working public tap",src:"Voda/javna_pipa.jpg"},
- {cat:"solutions",emoji:"🧼",title:"Handwashing station",src:"Voda/umivalnik.jpg"},
- {cat:"solutions",emoji:"🚽",title:"A clean, protected toilet",src:"Voda/cisto_javno_stranisce.jpg"},
- {cat:"behind",emoji:"📸",title:"Taking photos",src:"Voda/fotografiranje.jpg"},
- {cat:"behind",emoji:"💻",title:"Building the website",src:"Voda/izdelava_spletne_strani.jpg"},
- {cat:"behind",emoji:"🎮",title:"Testing our game",src:"Voda/testiranje_nase_igre.jpg"}
+ {cat:"challenge",emoji:"🚯",title:"Rubbish near a river",file:"tap1"},
+ {cat:"challenge",emoji:"🚱",title:"Unsafe water source",file:"ne_cist_vir_vode"},
+ {cat:"challenge",emoji:"🪣",title:"Carrying water far from home",file:"prenasanje_vode_dalec_od_doma"},
+ {cat:"solutions",emoji:"🚰",title:"A working public tap",file:"javna_pipa"},
+ {cat:"solutions",emoji:"🧼",title:"Handwashing station",file:"umivalnik"},
+ {cat:"solutions",emoji:"🚽",title:"A clean, protected toilet",file:"cisto_javno_stranisce"},
+ {cat:"behind",emoji:"📸",title:"Taking photos",file:"fotografiranje"},
+ {cat:"behind",emoji:"💻",title:"Building the website",file:"izdelava_spletne_strani"},
+ {cat:"behind",emoji:"🎮",title:"Testing our game",file:"testiranje_nase_igre"}
 ];
+var PATHS=[
+ "Voda/{f}.jpg",
+ "voda/{f}.jpg",
+ "{f}.jpg",
+ "Voda/{f}.JPG",
+ "voda/{f}.JPG",
+ "{f}.JPG",
+ "Voda/{f}.jpeg",
+ "{f}.jpeg",
+ "Voda/{f}.png",
+ "{f}.png"
+];
+window.tryNextImg=function(img,file){
+  var step=(+img.dataset.step||0)+1;
+  if(step<PATHS.length){
+    img.dataset.step=step;
+    img.src=PATHS[step].replace("{f}",file);
+  }else{
+    img.onerror=null;
+  }
+};
 var grid=$("grid"),lb=$("lb");
 function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
-function media(p,cls){return p.src?'<img src="'+esc(p.src)+'" alt="'+esc(p.title)+'">':'<span class="'+(cls||"")+'" aria-hidden="true">'+p.emoji+'</span>'}
+function media(p,cls){
+  if(!p.file)return '<span class="'+(cls||"")+'" aria-hidden="true">'+p.emoji+'</span>';
+  var first=PATHS[0].replace("{f}",p.file);
+  return '<img src="'+esc(first)+'" alt="'+esc(p.title)+'" data-step="0" onerror="tryNextImg(this,\''+esc(p.file)+'\')">';
+}
 function render(f){
   grid.innerHTML="";
   PHOTOS.forEach(function(p,i){
